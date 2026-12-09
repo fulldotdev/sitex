@@ -11,12 +11,7 @@ export default defineConfig({
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    ignorePatterns: [
-      "apps/*/dist/**",
-      "apps/docs/src/hooks/use-mobile.ts",
-      "packages/*/dist/**",
-      "**/.sitex/**",
-    ],
+    ignorePatterns: ["apps/*/dist/**", "packages/*/dist/**", "**/.sitex/**"],
     options: {
       typeAware: true,
       typeCheck: true,
@@ -29,6 +24,15 @@ export default defineConfig({
       "typescript/ban-ts-comment": [
         "error",
         { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
+      ],
+      // z.any() is any for a schema.
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "z",
+          property: "any",
+          message: "Use a real schema or z.unknown().",
+        },
       ],
     },
   },
